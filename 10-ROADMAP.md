@@ -23,7 +23,7 @@
 
 ## Phase 2: Pilot (months 2-3)
 - [ ] Commerce storefront + proof-approval flow
-- [ ] Claude-powered story distillation experience (the emotional core)
+- [x] STORY-FORGING EXPERIENCE LIVE (Aug 25): thealluvia.com/forge, the Scribe distills a telling into The Line / The Inscription / The Chapter with a reforge loop; runs on Workers AI (llama-3.3-70b) via the AI binding, zero external keys; every forging saved to D1 table forge_stories; verified end to end (story #1: Ruth Guidry, "Ruth stood between taking and giving waters"). Upgrade path: swap MODEL/run() in site/functions/api/forge.js to the Claude API when an Anthropic key is added as a Pages secret.
 - [ ] Phone dictation line (Twilio + transcription)
 - [ ] 50-100 tablet pilot run, outsourced firing, no kiln purchase yet
 - [ ] Package design + ISTA-grade double-box, tested by actually shipping tablets around the country

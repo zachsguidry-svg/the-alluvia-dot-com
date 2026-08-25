@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Forge · ALLUVIA</title>
+<meta name="description" content="Tell the story. The Scribe distills it into its tablet forms: the line, the inscription, the chapter. Then it is fired into clay, forever.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="%230B0B0D"/><path d="M14 38 L20 26 L26 38 L14 38 L26 38 L32 26 L38 38 L26 38 L38 38 L44 26 L50 38 L38 38" fill="none" stroke="%23C7CBD1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="38" r="3" fill="%23D4AF37"/></svg>'>
+<style>
+  :root {
+    --onyx: #0B0B0D; --panel: #131316; --edge: #26262A;
+    --bone: #EDE8DA; --ink: #1C1A17; --clay: #A85B32;
+    --plat: #C7CBD1; --gold: #D4AF37; --mut: #A5A096; --dim: #6E6A63;
+    --serif: 'EB Garamond', Georgia, serif;
+    --sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--onyx); color: var(--mut); font-family: var(--sans); font-weight: 300; line-height: 1.75; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px; }
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(11,11,13,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--edge); }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; max-width: 1060px; margin: 0 auto; }
+  .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-brand span { font-family: var(--serif); letter-spacing: 8px; font-size: 15px; color: var(--bone); }
+  nav a.back { color: var(--dim); text-decoration: none; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; }
+  nav a.back:hover { color: var(--gold); }
+
+  header { text-align: center; padding: 70px 0 30px; }
+  .kicker { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  h1 { font-family: var(--serif); font-weight: 400; color: var(--bone); font-size: clamp(30px, 5vw, 44px); margin: 0 0 12px; }
+  .lede { max-width: 580px; margin: 0 auto; font-size: 14.5px; }
+
+  .stage { display: none; padding: 26px 0 90px; }
+  .stage.active { display: block; }
+
+  .prompts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 26px 0 18px; }
+  .prompt { background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 14px 16px; font-size: 12.5px; color: var(--mut); }
+  .prompt b { display: block; font-family: var(--serif); font-weight: 400; color: var(--gold); font-size: 14px; margin-bottom: 4px; }
+
+  label { display: block; font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dim); margin: 18px 0 6px; }
+  textarea, input { width: 100%; background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; color: var(--bone); font-family: var(--sans); font-size: 14.5px; line-height: 1.8; padding: 16px; }
+  textarea:focus, input:focus { outline: none; border-color: var(--gold); }
+  #story { min-height: 260px; resize: vertical; }
+  .count { text-align: right; font-size: 11px; color: var(--dim); margin-top: 6px; }
+
+  .btn { display: inline-block; border: none; cursor: pointer; font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; padding: 16px 36px; border-radius: 2px; background: var(--gold); color: #131313; }
+  .btn:hover { opacity: .88; }
+  .btn.line-btn { background: none; border: 1px solid var(--edge); color: var(--bone); }
+  .actions { text-align: center; margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .err { color: #C96F4A; font-size: 13px; text-align: center; margin-top: 14px; min-height: 18px; }
+
+  .forging { text-align: center; padding: 80px 0; }
+  .kiln { width: 120px; height: 120px; margin: 0 auto 26px; position: relative; }
+  .kiln svg { width: 100%; height: 100%; }
+  .kiln .flame { animation: pulse 1.6s ease-in-out infinite; transform-origin: 32px 38px; }
+  @keyframes pulse { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+  .forging p { font-family: var(--serif); color: var(--bone); font-size: 19px; }
+  .forging small { color: var(--dim); letter-spacing: 2px; text-transform: uppercase; font-size: 10px; }
+
+  .tablet { background: linear-gradient(160deg, #171310, #131316); border: 1px solid var(--edge); border-left: 3px solid var(--gold); border-radius: 10px; padding: 30px 30px 24px; margin-bottom: 16px; }
+  .tablet .t-kicker { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .tablet .t-sub { font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin-top: 12px; }
+  .tablet p.text { font-family: var(--serif); color: var(--bone); font-size: 17px; line-height: 1.85; margin: 0; white-space: pre-wrap; }
+  .tablet.line-tablet p.text { font-size: 22px; font-style: italic; text-align: center; padding: 8px 0; }
+
+  .refine-box { background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 22px 24px; margin-top: 26px; }
+  .refine-box p { font-size: 12.5px; margin: 0 0 4px; }
+
+  footer { border-top: 1px solid var(--edge); padding: 30px 0 40px; text-align: center; }
+  footer p { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim); margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="nav-brand" href="/">
+      <svg width="34" height="34" viewBox="0 0 64 64"><path d="M14 38 L20 26 L26 38 L14 38 L26 38 L32 26 L38 38 L26 38 L38 38 L44 26 L50 38 L38 38" fill="none" stroke="#C7CBD1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="38" r="2.2" fill="#D4AF37"/></svg>
+      <span>ALLUVIA</span>
+    </a>
+    <a class="back" href="/">Back to the House</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">The Forge</p>
+    <h1>Tell the story. The Scribe will do the rest.</h1>
+    <p class="lede">The scribes of Sumer fit Gilgamesh onto twelve tablets. Here, a life is distilled the same way: into the line, the inscription, and the chapter. Nothing you write here is lost, and nothing is fired without your approval.</p>
+  </div>
+</header>
+
+<div class="stage active" id="stage-tell">
+  <div class="wrap">
+    <div class="prompts">
+      <div class="prompt"><b>Who</b>Who is this story about? Say their name the way the family says it.</div>
+      <div class="prompt"><b>The moment</b>The one moment that made them who they are. Where were they standing?</div>
+      <div class="prompt"><b>The words</b>A phrase they always said. The thing everyone repeats at the table.</div>
+      <div class="prompt"><b>What remains</b>What should the great-grandchildren know that no one else will tell them?</div>
+    </div>
+    <label for="name">Whose story is this? (optional)</label>
+    <input id="name" placeholder="Ruth Guidry. My father. Me.">
+    <label for="story">The story, in your own words</label>
+    <textarea id="story" placeholder="Start anywhere. The middle is fine. The Scribe will find the shape."></textarea>
+    <div class="count"><span id="wordcount">0</span> words · a few honest sentences is enough to begin</div>
+    <div class="actions">
+      <button class="btn" id="forgeBtn">Forge the Tablet Forms</button>
+    </div>
+    <p class="err" id="tellErr"></p>
+  </div>
+</div>
+
+<div class="stage" id="stage-forging">
+  <div class="wrap forging">
+    <div class="kiln">
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="36" r="16" fill="none" stroke="#4A3226" stroke-width="1.8"/>
+        <path class="flame" d="M32 28 C 27 34 27 40 32 44 C 37 40 37 34 32 28 Z" fill="#D4AF37"/>
+      </svg>
+    </div>
+    <p>The Scribe is at the clay.</p>
+    <small>Distilling · a life takes a moment</small>
+  </div>
+</div>
+
+<div class="stage" id="stage-forged">
+  <div class="wrap">
+    <div class="tablet line-tablet">
+      <div class="t-kicker">The Line</div>
+      <p class="text" id="out-line"></p>
+      <div class="t-sub">One sentence, worthy of a doorway. Carved on seals and small stones.</div>
+    </div>
+    <div class="tablet">
+      <div class="t-kicker">The Inscription</div>
+      <p class="text" id="out-inscription"></p>
+      <div class="t-sub">The hand-carved form · The Inscription tier</div>
+    </div>
+    <div class="tablet">
+      <div class="t-kicker">The Chapter</div>
+      <p class="text" id="out-chapter"></p>
+      <div class="t-sub">The fired display form · The Chapter tier</div>
+    </div>
+
+    <div class="refine-box">
+      <p><b style="color:var(--bone);font-weight:500">Ask the Scribe for one change.</b> More of the humor. Keep the part about the river. Make it first person.</p>
+      <input id="refine" placeholder="What should change?">
+      <div class="actions" style="margin-top:16px">
+        <button class="btn line-btn" id="reforgeBtn">Reforge</button>
+        <a class="btn" href="/#waitlist" id="sealLink">Seal It: Reserve Your Firing</a>
+      </div>
+      <p class="err" id="forgeErr"></p>
+    </div>
+    <p style="text-align:center;font-size:11px;color:var(--dim);letter-spacing:1px;margin-top:22px">Your telling and its forms are held safely by the House. Firing begins only after you approve a rendered proof, letter by letter.</p>
+  </div>
+</div>
+
+<footer>
+  <p>ALLUVIA · The Land of What Remains</p>
+  <p>Paper burns · Clay remembers</p>
+</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const stages = ['stage-tell', 'stage-forging', 'stage-forged'];
+  function show(stage) { stages.forEach(s => $(s).classList.toggle('active', s === stage)); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+  $('story').addEventListener('input', () => {
+    const words = $('story').value.trim().split(/\s+/).filter(Boolean).length;
+    $('wordcount').textContent = words;
+  });
+
+  let lastForged = null;
+
+  async function forge(refineNote) {
+    const story = $('story').value.trim();
+    if (story.length < 40) { $('tellErr').textContent = 'Give the Scribe a few honest sentences first.'; return; }
+    $('tellErr').textContent = ''; $('forgeErr').textContent = '';
+    show('stage-forging');
+    try {
+      const res = await fetch('/api/forge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          story, name: $('name').value.trim(),
+          refine: refineNote || '', previous: refineNote ? lastForged : null
+        })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'The kiln faltered.');
+      lastForged = { line: data.line, inscription: data.inscription, chapter: data.chapter };
+      $('out-line').textContent = data.line;
+      $('out-inscription').textContent = data.inscription;
+      $('out-chapter').textContent = data.chapter;
+      show('stage-forged');
+    } catch (err) {
+      show(refineNote ? 'stage-forged' : 'stage-tell');
+      (refineNote ? $('forgeErr') : $('tellErr')).textContent = err.message || 'The kiln faltered. Try again.';
+    }
+  }
+
+  $('forgeBtn').addEventListener('click', () => forge(''));
+  $('reforgeBtn').addEventListener('click', () => {
+    const note = $('refine').value.trim();
+    forge(note || 'Refine it further. Keep everything true.');
+  });
+</script>
+
+</body>
+</html>
