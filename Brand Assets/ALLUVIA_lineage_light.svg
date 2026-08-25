@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F5F0E6"/>
+  <path d="M128 190 L152 142 L176 190 L128 190 L176 190 L200 142 L224 190 L176 190 L224 190 L248 142 L272 190 L224 190" fill="none" stroke="#1C1A17" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="224" cy="190" r="8" fill="#D4AF37"/>
+  <text x="207" y="266" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="14" fill="#1C1A17">ALLUVIA</text>
+  <text x="201.75" y="296" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" letter-spacing="3.5" fill="#7A6F5F">THE LAND OF WHAT REMAINS</text>
+</svg>

@@ -1,0 +1,8 @@
+name = "alluvia"
+compatibility_date = "2026-08-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "alluvia-waitlist"
+database_id = "7081a136-891d-47d2-8d8d-c8eee77b0d20"

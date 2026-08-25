@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALLUVIA · Your Family's Story, Sealed for Eternity</title>
+<meta name="description" content="Your life story, fired into vitrified clay. The only writing medium that has already survived five thousand years. Paper burns. Clay remembers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="%230B0B0D"/><path d="M14 38 L20 26 L26 38 L14 38 L26 38 L32 26 L38 38 L26 38 L38 38 L44 26 L50 38 L38 38" fill="none" stroke="%23C7CBD1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="38" r="3" fill="%23D4AF37"/></svg>'>
+<style>
+  :root {
+    --onyx: #0B0B0D; --panel: #131316; --edge: #26262A;
+    --bone: #EDE8DA; --ivory: #F5F0E6; --ink: #1C1A17;
+    --plat: #C7CBD1; --gold: #D4AF37; --copper: #C96F4A;
+    --mut: #A5A096; --dim: #6E6A63;
+    --serif: 'EB Garamond', Georgia, serif;
+    --sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--onyx); color: var(--mut); font-family: var(--sans); font-weight: 300; line-height: 1.75; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(11,11,13,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--edge); }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-brand span { font-family: var(--serif); letter-spacing: 8px; font-size: 15px; color: var(--bone); }
+  .nav-links a { color: var(--dim); text-decoration: none; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; margin-left: 26px; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a.cta { color: var(--gold); border: 1px solid var(--gold); padding: 8px 16px; border-radius: 2px; }
+
+  header { text-align: center; padding: 96px 0 80px; position: relative; }
+  header .mark svg { width: 210px; height: auto; }
+  h1 { font-family: var(--serif); font-weight: 400; color: var(--bone); font-size: clamp(34px, 6vw, 58px); letter-spacing: .04em; margin: 34px 0 10px; line-height: 1.2; }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub { font-size: 15px; color: var(--mut); max-width: 560px; margin: 0 auto 14px; }
+  .hero-law { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--dim); margin-bottom: 42px; }
+  .btn { display: inline-block; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; padding: 15px 34px; border-radius: 2px; }
+  .btn-gold { background: var(--gold); color: #131313; font-weight: 500; }
+  .btn-line { border: 1px solid var(--edge); color: var(--bone); margin-left: 12px; }
+  .btn:hover { opacity: .88; }
+
+  .proof { border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); background: var(--panel); }
+  .proof-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; }
+  .proof div { padding: 26px 20px; text-align: center; border-left: 1px solid var(--edge); }
+  .proof div:first-child { border-left: none; }
+  .proof b { display: block; font-family: var(--serif); font-weight: 400; font-size: 26px; color: var(--gold); margin-bottom: 4px; }
+  .proof span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); }
+
+  section { padding: 88px 0 0; }
+  .kicker { text-align: center; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  h2 { font-family: var(--serif); font-weight: 400; text-align: center; color: var(--bone); font-size: clamp(26px, 4vw, 36px); margin: 0 0 14px; }
+  .lede { text-align: center; max-width: 640px; margin: 0 auto 48px; font-size: 14.5px; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .step { background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 28px 24px; }
+  .step .n { font-family: var(--serif); color: var(--gold); font-size: 22px; }
+  .step h3 { font-family: var(--serif); font-weight: 400; color: var(--bone); font-size: 19px; margin: 10px 0 8px; }
+  .step p { font-size: 13px; margin: 0; }
+
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .tier { background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 30px 26px; display: flex; flex-direction: column; }
+  .tier.hero-tier { border-color: var(--gold); }
+  .tier h3 { font-family: var(--serif); font-weight: 400; color: var(--bone); font-size: 21px; margin: 0 0 2px; }
+  .tier .cap { font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+  .tier p { font-size: 13px; flex: 1; }
+  .tier .price { font-family: var(--serif); color: var(--gold); font-size: 19px; margin-top: 14px; }
+
+  .burial { background: var(--panel); border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); margin-top: 88px; padding: 80px 0; }
+  .burial .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .burial h2, .burial .kicker { text-align: left; }
+  .burial p { font-size: 14px; }
+  .burial blockquote { font-family: var(--serif); font-style: italic; color: var(--bone); font-size: 19px; border-left: 2px solid var(--gold); margin: 0; padding-left: 22px; line-height: 1.7; }
+  @media (max-width: 760px) { .burial .wrap { grid-template-columns: 1fr; } }
+
+  .lore { text-align: center; }
+  .lore-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .lore-card { border: 1px solid var(--edge); border-radius: 8px; padding: 30px 26px; }
+  .lore-card p.fact { font-family: var(--serif); color: var(--bone); font-size: 17px; line-height: 1.6; margin: 0 0 10px; }
+  .lore-card p.src { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--dim); margin: 0; }
+
+  .loop { padding-bottom: 96px; }
+  .loop-box { background: var(--panel); border: 1px solid var(--gold); border-radius: 10px; max-width: 640px; margin: 0 auto; padding: 44px 40px; }
+  label { display: block; font-size: 10.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dim); margin: 18px 0 6px; }
+  input, textarea { width: 100%; background: var(--onyx); border: 1px solid var(--edge); border-radius: 4px; color: var(--bone); font-family: var(--sans); font-size: 14px; padding: 12px 14px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  button { margin-top: 24px; width: 100%; background: var(--gold); color: #131313; border: none; border-radius: 2px; font-family: var(--sans); font-weight: 500; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; padding: 16px; cursor: pointer; }
+  button:hover { opacity: .88; }
+  .thanks { display: none; text-align: center; padding: 30px 0 10px; }
+  .thanks .t1 { font-family: var(--serif); color: var(--gold); font-size: 22px; }
+  .thanks .t2 { font-size: 13px; }
+
+  footer { border-top: 1px solid var(--edge); padding: 36px 0 46px; text-align: center; }
+  footer .fm { font-family: var(--serif); letter-spacing: 8px; font-size: 13px; color: var(--bone); margin: 16px 0 6px; }
+  footer p { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--dim); margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="nav-brand" href="#top">
+      <svg width="34" height="34" viewBox="0 0 64 64"><path d="M14 38 L20 26 L26 38 L14 38 L26 38 L32 26 L38 38 L26 38 L38 38 L44 26 L50 38 L38 38" fill="none" stroke="#C7CBD1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="38" r="2.2" fill="#D4AF37"/></svg>
+      <span>ALLUVIA</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#tiers">The Tablets</a>
+      <a href="#burial">The Burial</a>
+      <a href="#masterworks">Masterworks</a>
+      <a href="#waitlist" class="cta">Begin</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <div class="mark">
+      <svg viewBox="0 0 64 40"><path d="M14 34 L20 22 L26 34 L14 34 L26 34 L32 22 L38 34 L26 34 L38 34 L44 22 L50 34 L38 34" fill="none" stroke="#C7CBD1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="34" r="2" fill="#D4AF37"/></svg>
+    </div>
+    <h1>Your family's story,<br><em>sealed for eternity.</em></h1>
+    <p class="hero-sub">Every word you have ever written lives on paper that burns or servers that die. We fire your life story into vitrified clay: the only writing medium on Earth that has already survived five thousand years.</p>
+    <p class="hero-law">Paper burns · Clay remembers</p>
+    <a class="btn btn-gold" href="#waitlist">Begin Your Tablet</a>
+    <a class="btn btn-line" href="#how">How It Works</a>
+  </div>
+</header>
+
+<div class="proof">
+  <div class="wrap proof-in">
+    <div><b>612 BC</b><span>The library burned. The fire baked the clay. We still read it.</span></div>
+    <div><b>5,000+</b><span>Years fired clay has already survived</span></div>
+    <div><b>1,200&deg;C</b><span>Our tablets are fired hotter than a house fire burns</span></div>
+    <div><b>0%</b><span>Subscriptions, servers, or file formats required. Just eyes.</span></div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">The Rite</p>
+    <h2>How a life becomes a tablet</h2>
+    <p class="lede">The scribes of Sumer compressed Gilgamesh onto twelve tablets. We help you do the same for the story that matters most: yours, your mother's, your father's, before it is too late.</p>
+    <div class="steps">
+      <div class="step"><div class="n">I</div><h3>Tell it</h3><p>Write, or just talk. Our story line records and transcribes for you. Unlimited, unhurried, free.</p></div>
+      <div class="step"><div class="n">II</div><h3>Forge it</h3><p>With our scribe AI you distill a lifetime into its tablet form: the words that deserve five thousand years. You approve every letter before anything is fired.</p></div>
+      <div class="step"><div class="n">III</div><h3>Fire it</h3><p>Artisan hands inscribe and fire your story into vitrified stoneware above 1,200 degrees. The kiln turns clay into a stone the earth itself rarely makes.</p></div>
+      <div class="step"><div class="n">IV</div><h3>Keep it. Or bury it.</h3><p>Displayed on your mantel in a museum-grade case, or placed in the earth with our Burial Kit, the way kings sent messages to the future.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tiers">
+  <div class="wrap">
+    <p class="kicker">The Tablets</p>
+    <h2>Three ways to be remembered</h2>
+    <p class="lede">Each tier is a different physical craft with a different capacity, honestly stated. All are fired-in permanence, never surface coatings.</p>
+    <div class="tiers">
+      <div class="tier"><h3>The Inscription</h3><div class="cap">Hand-carved · up to ~135 words</div><p>Your vows, a father's advice, a blessing, a name and lineage. Carved by hand into wet stoneware the way the first scribes worked, with your name in genuine cuneiform as a seal.</p><div class="price">from $299</div></div>
+      <div class="tier hero-tier"><h3>The Chapter</h3><div class="cap">Fired-in ceramic type · up to ~3,000 words</div><p>The distilled life story, readable with the naked eye, fired INTO the glaze at over 1,000 degrees. This is the story your great-grandchildren will hold.</p><div class="price">from $499</div></div>
+      <div class="tier"><h3>The Archive</h3><div class="cap">Laser microtext · the complete story</div><p>Every chapter, every word, up to entire volumes on a single tablet, read with the included brass magnifier. No file format. No device. Just eyes and glass.</p><div class="price">from $799</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="burial" id="burial">
+  <div class="wrap">
+    <div>
+      <p class="kicker">The Burial</p>
+      <h2>The oldest delivery system for a message to the future</h2>
+      <p>The kings of Mesopotamia buried inscribed clay in the foundations of their temples, addressed to generations they would never meet. Those messages were found, and read, two and a half thousand years later. The tablets that survived fifty centuries are the ones that were buried.</p>
+      <p>Every ALLUVIA Burial Kit includes the sealed vessel, the marker seal, and exact specifications: depth below your frost line, dry ground, sand packing, nothing organic. And one choice only you can make: registered coordinates for rediscovery, or secrecy forever.</p>
+    </div>
+    <blockquote>"Some stories want to be found. Some want to rest. The choice becomes part of the story."</blockquote>
+  </div>
+</div>
+
+<section id="masterworks">
+  <div class="wrap">
+    <p class="kicker">By Private Commission</p>
+    <h2>Masterworks: The Stele</h2>
+    <p class="lede">For the family that builds at monument scale. Six to seventeen feet of fired clay or quarried stone carrying your family's saga, displayed in a museum-grade glass case under a single beam of light, installed in your home by fine-art handlers. The Code of Hammurabi is a seven-foot stele, and museums light steles the way they light nothing else. Your family, displayed the way the Louvre displays kings.</p>
+    <img src="masterworks-unveiling.png" alt="A private black-tie unveiling: guests in tuxedos and evening gowns admire a monumental fired-clay stele with a gilded seam, lit by a single beam on a black marble plinth" style="width:100%;max-width:680px;display:block;margin:0 auto 40px;border-radius:10px;border:1px solid var(--edge)">
+    <div class="steps">
+      <div class="step"><div class="n">I</div><h3>The Saga</h3><p>A dedicated writer and our scribe sit with your family for months, not minutes. The saga is carved at monumental scale, and the complete archive, every word of it, lives in a microtext band read with a brass loupe.</p></div>
+      <div class="step"><div class="n">II</div><h3>The Monument</h3><p>Segmented fired-clay courses on a steel armature, or a single quarried stone in the tradition of Hammurabi. Gold leaf in the incisions. One gilded seam through the strata.</p></div>
+      <div class="step"><div class="n">III</div><h3>The Unveiling</h3><p>Museum-grade case, lighting design, engineered installation, and a private unveiling. Every Stele is named and entered in the ALLUVIA registry, forever.</p></div>
+    </div>
+    <p style="text-align:center;margin:44px 0 0">
+      <span style="font-family:var(--serif);color:var(--gold);font-size:19px">Commissions from $95,000</span>
+    </p>
+    <p style="text-align:center;margin:20px 0 0">
+      <a class="btn btn-line" style="margin-left:0" href="/cdn-cgi/l/email-protection#077d66646f47736f62666b6b72716e662964686a387472656d6264733a4a66747362757068756c7422353757756e7166736222353744686974726b7366736e6869">Request a Private Consultation</a>
+    </p>
+  </div>
+</section>
+
+<section class="lore">
+  <div class="wrap">
+    <p class="kicker">The Proof</p>
+    <h2>This is not poetry. It is the historical record.</h2>
+    <p class="lede">&nbsp;</p>
+    <div class="lore-grid">
+      <div class="lore-card"><p class="fact">The Library of Ashurbanipal burned in 612 BC. The fire baked its 30,000 clay tablets harder, and that is the only reason the Epic of Gilgamesh survives.</p><p class="src">British Museum</p></div>
+      <div class="lore-card"><p class="fact">The first author in history known by name was Enheduanna, a woman writing on clay 4,300 years ago. Clay remembered her. Paper would not have.</p><p class="src">c. 2300 BC · Ur</p></div>
+      <div class="lore-card"><p class="fact">The oldest surviving fatherly advice on Earth is 4,600 years old, pressed into clay in the city of Shuruppak: "The instructions of an old man are precious."</p><p class="src">Instructions of Shuruppak · ETCSL Oxford</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="loop" id="waitlist">
+  <div class="wrap">
+    <p class="kicker">Begin</p>
+    <h2>Whose story will you seal?</h2>
+    <p class="lede">ALLUVIA is firing its founding batch now. Join the waitlist and tell us who you would seal in clay. Founding families receive first firing priority and the founding seal pressed into their tablet.</p>
+    <div class="loop-box">
+      <form id="storyForm">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" required autocomplete="name">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" required autocomplete="email">
+        <label for="f-who">Whose story would you seal?</label>
+        <input id="f-who" name="who" placeholder="My father's. My grandmother's. My own.">
+        <label for="f-thoughts">Anything you want us to know? (This is our feedback loop. We read every word.)</label>
+        <textarea id="f-thoughts" name="thoughts" rows="4" placeholder="What would make this perfect for your family?"></textarea>
+        <button type="submit">Reserve My Firing</button>
+      </form>
+      <div class="thanks" id="thanks">
+        <p class="t1">Your place is held.</p>
+        <p class="t2">We will write to you when the founding kiln is loaded.<br>The land remembers what it is given.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <svg width="40" height="30" viewBox="0 0 64 44"><path d="M14 38 L20 26 L26 38 L14 38 L26 38 L32 26 L38 38 L26 38 L38 38 L44 26 L50 38 L38 38" fill="none" stroke="#C7CBD1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="38" r="2" fill="#D4AF37"/></svg>
+  <div class="fm">ALLUVIA</div>
+  <p>The Land of What Remains</p>
+  <p>Born on the alluvial ground of Louisiana</p>
+  <p>&copy; 2026 Alluvia LLC · All stories remain the property of their families</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Feedback loop: entries go to the ALLUVIA waitlist database (Cloudflare D1 via /api/waitlist).
+  // Mailto handoff remains only as a fallback if the API is unreachable.
+  const form = document.getElementById('storyForm');
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const entry = {
+      name: form.name.value, email: form.email.value,
+      who: form.who.value, thoughts: form.thoughts.value
+    };
+    const btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sealing...';
+    let saved = false;
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry)
+      });
+      saved = res.ok;
+    } catch (err) {}
+    if (!saved) {
+      const body = encodeURIComponent(
+        'ALLUVIA waitlist entry\n\nName: ' + entry.name + '\nEmail: ' + entry.email +
+        '\nWhose story: ' + entry.who + '\nFeedback: ' + entry.thoughts);
+      window.location.href = 'mailto:zach@thealluvia.com?subject=ALLUVIA%20Waitlist%20·%20' +
+        encodeURIComponent(entry.name) + '&body=' + body;
+    }
+    form.style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
